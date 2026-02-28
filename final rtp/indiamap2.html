@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museums in India</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #FF9933, #FF5733);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.1)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+            opacity: 0.1;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            position: relative;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.08);
+        }
+        
+        .map-container {
+            position: relative;
+            width: 100%;
+            margin: 30px 0;
+
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .india-map {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-area {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+            background-color:transparent; 
+            border-radius: 4px;
+            opacity: 1;
+        }
+        
+        .hover-area:hover {
+            opacity: 1;
+        }
+        
+        .popup {
+            position: absolute;
+            width: 280px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 20px;
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.2s ease-out;
+            border: 1px solid #eee;
+            pointer-events: none; /* Prevent popup from interfering with hover */
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .popup h3 {
+            margin-top: 0;
+            color: #FF5733;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            font-size: 1.4em;
+        }
+        
+        .popup img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border: 1px solid #eee;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #333, #222);
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+        
+        footer p {
+            margin: 0;
+        }
+        
+        .intro-text {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            color: #444;
+        }
+        
+        .dance-overview {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #FF9933;
+        }
+        
+        .dance-overview h2 {
+            margin-top: 0;
+            color: #FF5733;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                margin: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .popup {
+                width: 90%;
+                left: 5% !important;
+                right: 5% !important;
+                position: fixed;
+                top: 50% !important;
+                transform: translateY(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Exploring India's Cultural Heritage</h1>
+        <p>Museums in India</p>
+    </header>
+
+    <div class="container">
+        <p class="intro-text">India, a land steeped in history, culture, and heritage, is home to an array of archaeological treasures that span centuries. From ancient civilizations to medieval dynasties, each era has left its indelible mark on the landscape of this diverse nation. To preserve and showcase this rich cultural tapestry.</p>
+    
+        
+        <div class="map-container">
+            <img src="indiamap.jpg" alt="India Map" class="india-map" id="indiaMap" onerror="this.src='indiamap.jpg'">
+            
+            <!-- Hover areas for each state -->
+            <div class="hover-area" style="top: 79%; left: 35%; width: 8%; height: 12%;" data-museum="Government Museum" data-url="tamilnadu.html"></div><!-- Tamil Nadu -->
+            <div class="hover-area" style="top: 27%; left: 31%; width: 5%; height: 6%;" data-museum="National Museum" data-url="delhi.html"></div> <!-- Delhi -->
+            <div class="hover-area" style="top: 69%; left: 25%; width: 3%; height: 3%;" data-museum="Goa State Museum" data-url="goa.html"></div> <!-- Goa -->
+            <div class="hover-area" style="top: 23%; left: 39%; width: 5%; height: 6%;" data-museum="Forest Research Institute Museum" data-url="Utttarakhand.html"></div> <!-- UttaraKhand -->
+            <div class="hover-area" style="top: 21%; left: 28%; width: 6%; height: 6%;" data-museum="Maharaja Ranjith Singh Museum" data-url="punjab.html"></div> <!-- Panjab -->
+            <div class="hover-area" style="top: 18%; left: 33%; width: 6%; height: 6%;" data-museum="Himachal State Museum" data-url="himachalpradesh.html"></div> <!-- Himachal Pradesh -->
+            <div class="hover-area" style="top: 30%; left: 38%; width: 13%; height: 11%;" data-museum="Allahabad Museum" data-url="uttarpradesh.html"></div> <!-- Uttar Pradesh -->
+            <div class="hover-area" style="top: 79%; left: 29%; width: 5%; height: 12%;" data-museum="Napier Museum" data-url="kerala.html"></div> <!-- Kerala -->
+            <div class="hover-area" style="top: 66%; left: 35%; width: 10%; height: 12%;" data-museum="Araku Tribal Museum" data-url="andhrapradesh.html"></div> <!-- Andhra Pradesh -->
+            <div class="hover-area" style="top: 50%; left: 52%; width: 12%; height: 10%;" data-museum="Regional Museum" data-url="oddisa.html"></div> <!-- oddisa -->
+            <div class="hover-area" style="top: 39%; left: 79%; width: 4%; height: 4%;" data-museum="Manipur State Museum" data-url="manipur.html"></div> <!-- Manipur -->
+            <div class="hover-area" style="top: 35%; left: 70%; width: 10%; height: 3%;" data-museum="Assam State Museum" data-url="assam.html"></div> <!-- Assam -->
+            <div class="hover-area" style="top: 7%; left: 27%; width: 16%; height: 12%;" data-museum="Dogra Art Museum," data-url="jammukashmir.html"></div> <!-- Jammu & Kashmir -->
+            <div class="hover-area" style="top: 58%; left: 36%; width: 8%; height: 10%;" data-museum="Salar-jung Museum" data-url="telangana.html"></div> <!-- Telangana -->
+            <div class="hover-area" style="top: 66%; left: 28%; width: 8%; height: 15%;" data-museum="Visvesvaraya Industrial and Technological Museum" data-url="karnataka.html"></div> <!-- Karnataka -->
+            <div class="hover-area" style="top: 53%; left: 21%; width: 16%; height: 13%;" data-museum="Chhtrapati Shivaji Maharaj Vastu Sangrahalaya" data-url="maharashtra.html"></div> <!-- Maharashtra -->
+            <div class="hover-area" style="top: 48%; left: 45%; width: 7%; height: 12%;" data-museum="Mahant Ghasidas Memorial Museum" data-url="chattisgarh.html"></div> <!-- Chhattisgarh -->
+            <div class="hover-area" style="top: 42%; left: 31%; width: 16%; height: 10%;" data-museum="The State Museum" data-url="madhyapradesh.html"></div> <!-- Madhya Pradesh -->
+            <div class="hover-area" style="top: 43%; left: 12%; width: 16%; height: 10%;" data-museum="Calico Museum of Textiles" data-url="gujarat.html"></div> <!-- Gujarat -->
+            <div class="hover-area" style="top: 32%; left: 15%; width: 23%; height: 10%;" data-museum="Albert Hall Museum" data-url="rajasthan.html"></div> <!-- Rajasthan -->
+            <div class="hover-area" style="top: 43%; left: 54%; width: 8%; height: 6%;" data-museum="State Museum" data-url="jharkhand.html"></div> <!-- Jharkhand -->
+            <div class="hover-area" style="top: 44%; left: 61%; width: 7%; height: 6%;" data-museum="Indian-Museum" data-url="westbengal.html"></div> <!-- West Bengal -->
+            <div class="hover-area" style="top: 37%; left: 54%; width: 9%; height: 5%;" data-museum="Bihar Museum" data-url="bihar.html"></div> <!-- Bihar -->
+            <div class="hover-area" style="top: 43%; left: 77%; width: 4%; height: 6%;" data-museum="Mazirom State Museum" data-url="mizoram.html"></div> <!-- Mizoram -->
+            <div class="hover-area" style="top: 42%; left: 73%; width: 3%; height: 5%;" data-museum="Tripura Government Museum" data-url="tripura.html"></div> <!-- Tripura -->
+            <div class="hover-area" style="top: 38%; left: 69%; width: 7%; height: 3%;" data-museum="Don Bosco Museum" data-url="meghalaya.html"></div> <!-- Meghalaya -->
+            <div class="hover-area" style="top: 35%; left: 81%; width: 3%; height: 3%;" data-museum="Nagaland State Museum" data-url="nagaland.html"></div> <!-- Nagaland -->
+            <div class="hover-area" style="top: 25%; left: 74%; width: 17%; height:9%;" data-museum="Jawaharlal Nehru State Museum" data-url="arunachalpradesh.html"></div> <!-- Arunachal Pradesh -->
+            <div class="hover-area" style="top: 32%; left: 65%; width: 2%; height: 5%;" data-museum="The Museum of Namgyal Institute of Tibetology" data-url="sikkim.html"></div> <!-- Sikkim -->
+            <div class="hover-area" style="top: 20%; left: 29%; width: 6%; height: 6%;" data-museum="Dharohar Museum" data-url="haryana.html"></div> <!-- Haryana -->
+
+            <!-- Popup Container -->
+            <div class="popup" id="museumPopup">
+                <h3 id="popupTitle">Museum</h3>
+                <img id="popupImage" src="" alt="Museum Image">
+                <p id="popupDescription">Description will appear here.</p>
+                <p id="popupOrigin"><strong>Origin:</strong> <span></span></p>
+            </div>
+        </div>
+        <h2>Museums in India</h2>
+       
+        <p>These museums serve as guardians of India’s heritage, housing a treasure trove of artifacts, sculptures, paintings, and architectural marvels. They provide a window into the diverse civilizations that have thrived on the Indian subcontinent, offering insights into their art, architecture, customs, and way of life..</p>
+            <p>Andhra Pradesh-Araku Tribal Museum</p>       
+            <p>Arunachal Pradesh-Jawaharlal Nehru State Museum</p>
+            <p>Assam-Assam State Museum</p>                       
+            <p>Chhattisgarh-Mahant Ghasidas Memorial Museum</p>
+            <p>Bihar-Bihar Museum</p>               
+            <p>Goa-Goa State Museum</p>
+            <p>Gujarat-Calico Museum of Textiles</p>             
+            <p>Haryana-Dharohar Museum</p>
+            <p>Himachal Pradesh-Himachal State Museum</p>           
+            <p>Jharkhand-State Museum</p>
+            <p>Karnataka-Visvesvaraya Industrial and Technological Museum</p>       
+            <p>Kerala-Napier Museum</p>
+            <p>Madhya Pradesh-The State Museum</p>              
+            <p>Maharashtra-Chhtrapati Shivaji Maharaj Vastu Sangrahalaya</p>
+            <p>Manipur-Manipur State Museum</p>            
+            <p>Meghalaya-Don Bosco Museum</p>
+            <p>Mizoram-Mazirom State Museum</p>                  
+            <p>Nagaland-Nagaland State Museum</p>
+            <p>Odisha-Regional Museum</p>                    
+            <p>Punjab-Maharaja Ranjith Singh Museum</p>
+            <p>Rajasthan-Albert Hall Museum</p>                     
+            <p>Sikkim-The Museum of Namgyal Institute of Tibetology</p>
+            <p>Tamil Nadu-Government Museum</p>              
+            <p>Telangana-Salar-jung Museum</p>
+            <p>Tripura-Tripura Government Museum</p>          
+            <p>Uttar Pradesh-Allahabad Museum</p>
+            <p>Uttarakhand-Forest Research Institute Museum</p>             
+            <p>West Bengal-Indian-Museum</p>
+            <p>Delhi-National Museum</p>
+            <p>Jammu&Kashmir-Dogra Art Museum</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 India Cultural Heritage Project. All rights reserved.</p>
+        <p>Spread India's Glorious Cultural & Spiritual Heritage.</p>
+    </footer>
+    
+    <script>
+        const hoverAreas = document.querySelectorAll('.hover-area');
+        const popup = document.getElementById('museumPopup');
+        const popupTitle = document.getElementById('popupTitle');
+        const popupImage = document.getElementById('popupImage');
+        const popupDescription = document.getElementById('popupDescription');
+        const popupOrigin = document.getElementById('popupOrigin').querySelector('span');
+    
+        hoverAreas.forEach(area => {
+            area.addEventListener('mouseenter', (e) => {
+                const museum = area.getAttribute('data-museum');
+                popupTitle.textContent = museum;
+                popupDescription.textContent = This is the ${museum}. Click for more info.;
+                popupImage.src = ${museum.toLowerCase().replace(/ /g, '-')}.jpg; // Placeholder logic
+                popupOrigin.textContent = area.getAttribute('data-url').replace('.html', '');
+    
+                const rect = area.getBoundingClientRect();
+                popup.style.left = rect.left + window.scrollX + 'px';
+                popup.style.top = rect.top + window.scrollY + 'px';
+                popup.style.display = 'block';
+            });
+    
+            area.addEventListener('mouseleave', () => {
+                popup.style.display = 'none';
+            });
+    
+            area.addEventListener('click', () => {
+                
+                window.location.href = area.getAttribute('data-url');
+            });
+        });
+    </script>
+      
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore India's Cultural Heritage Museums</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .map-container {
+            position: relative;
+            width: 800px;
+            margin: 0 auto;
+        }
+        
+        #india-map {
+            width: 100%;
+            height: auto;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+        }
+        
+        .museum-marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .museum-marker:hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            background-color: #c0392b;
+        }
+        
+        .popup {
+            position: absolute;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            width: 250px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: none;
+        }
+        
+        .popup h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        
+        .popup p {
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .popup a {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        
+        .popup a:hover {
+            background-color: #2980b9;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        
+        .legend {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            display: inline-block;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Explore India's Cultural Heritage Museums</h1>
+    
+    <div class="map-container">
+        <img id="india-map" src="indiamap.jpg" alt="India Map" usemap="#indiamap">
+        
+        <!-- Museum markers with coordinates -->
+        <div class="museum-marker" style="top: 31%; left: 36%;" data-museum="national-museum"></div>
+        <div class="museum-marker" style="top: 64%; left: 41%;" data-museum="salar-jung"></div>
+        <div class="museum-marker" style="top: 48%; left: 65%;" data-museum="indian-museum"></div>
+        <div class="museum-marker" style="top: 60%; left: 31%;" data-museum="chhatrapati-shivaji"></div>
+        <div class="museum-marker" style="top: 85%; left: 38%;" data-museum="government-museum"></div>
+        <div class="museum-marker" style="top: 48%; left: 65%;" data-museum="victoria-memorial"></div>
+        <div class="museum-marker" style="top: 41%; left: 81%;" data-museum="Manipur State Museum"></div>
+        <div class="museum-marker" style="top: 49%; left: 39%;" data-museum="The State Museum"></div>
+        <div class="museum-marker" style="top: 39%; left: 75%;" data-museum="Don Bosco Museum"></div>
+        <div class="museum-marker" style="top: 45%; left: 78%;" data-museum="Mizoram State Museum"></div>
+        <div class="museum-marker" style="top: 37%; left: 82%;" data-museum="Nagaland State Museum"></div>
+        <div class="museum-marker" style="top: 56%; left: 57%;" data-museum="Regional Museum"></div>
+        <div class="museum-marker" style="top: 25%; left: 31%;" data-museum="Maharaja Ranjith Singh Museum"></div>
+        <div class="museum-marker" style="top: 38%; left: 27%;" data-museum="Albert Hall Museum"></div>
+        <div class="museum-marker" style="top: 34%; left: 66%;" data-museum="The Museum of Namgyal Institute of Tibetology"></div>
+        <div class="museum-marker" style="top: 44%; left: 75%;" data-museum="Tripura Government Museum"></div>
+        <div class="museum-marker" style="top: 38%; left: 48%;" data-museum="Allahabad Museum"></div>
+        <div class="museum-marker" style="top: 26%; left: 41%;" data-museum="Forest Research Institute Museum"></div>
+        <div class="museum-marker" style="top: 30%; left: 83%;" data-museum="Jawaharlal Nehru State Museum"></div>
+        <div class="museum-marker" style="top: 36%; left: 78%;" data-museum="Assam State Museum"></div>
+        <div class="museum-marker" style="top: 40%; left: 61%;" data-museum="Bihar Museum"></div>
+        <div class="museum-marker" style="top: 53%; left: 48%;" data-museum="Mahant Ghasidas Memorial Museum"></div>
+        <div class="museum-marker" style="top: 70%; left: 26%;" data-museum="Goa State Museum"></div>
+        <div class="museum-marker" style="top: 49%; left: 20%;" data-museum="Calico Museum of Textiles"></div>
+        <div class="museum-marker" style="top: 29%; left: 34%;" data-museum="Dharohar Museum"></div>
+        <div class="museum-marker" style="top: 22%; left: 37%;" data-museum="Himachal State Museum"></div>
+        <div class="museum-marker" style="top: 45%; left: 58%;" data-museum="State Museum"></div>
+        <div class="museum-marker" style="top: 75%; left: 32%;" data-museum="Visvesvaraya Industrial and Technological Museum"></div>
+        <div class="museum-marker" style="top: 85%; left: 33%;" data-museum="Napier Museum"></div>
+        <div class="museum-marker" style="top: 73%; left: 41%;" data-museum="Araku Tribal Museum"></div>
+        <div class="museum-marker" style="top: 14%; left: 35%;" data-museum="Dogra Art Museum"></div>
+        
+        
+        
+        <!-- Popups for each museum -->
+        <div id="national-museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>National Museum, New Delhi</h3>
+            <p>Established in 1949, it houses over 200,000 works of art, both Indian and foreign, covering more than 5,000 years of cultural heritage.</p>
+            <p><strong>Highlights:</strong> Harappan artifacts, Buddhist art, miniature paintings</p>
+            <a href="https://www.nationalmuseumindia.gov.in" target="_blank">Visit Website</a>
+        </div>
+        
+        <div id="salar-jung" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Salar Jung Museum, Hyderabad</h3>
+            <p>One of the three National Museums of India, it houses the art collection of the Salar Jung family with about 1.1 million objects.</p>
+            <p><strong>Highlights:</strong> Veiled Rebecca, musical clocks, jade collection</p>
+            <a href="https://salarjungmuseum.in" target="_blank">Visit Website</a>
+        </div>
+        
+        <div id="indian-museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Indian Museum, Kolkata</h3>
+            <p>Established in 1814, it's the oldest and largest museum in India with rare collections of antiques, armor, ornaments, fossils, skeletons, and mummies.</p>
+            <p><strong>Highlights:</strong> Egyptian mummy, Buddhist stupa, meteorite</p>
+            <a href="https://indianmuseumkolkata.org" target="_blank">Visit Website</a>
+        </div>
+        
+        <div id="chhatrapati-shivaji" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Chhatrapati Shivaji Maharaj Vastu Sangrahalaya, Mumbai</h3>
+            <p>Formerly Prince of Wales Museum, it's renowned for its collection of sculptures, miniature paintings, and decorative arts.</p>
+            <p><strong>Highlights:</strong> Indus Valley artifacts, Nepali-Tibetan art, European paintings</p>
+            <a href="https://www.csmvs.in" target="_blank">Visit Website</a>
+        </div>
+        
+        <div id="government-museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Government Museum, Chennai</h3>
+            <p>Second oldest museum in India, established in 1851, known for its archaeological and numismatic collections.</p>
+            <p><strong>Highlights:</strong> Bronze gallery, Amaravati sculptures, Roman antiquities</p>
+            <a href="https://www.chennaimuseum.org" target="_blank">Visit Website</a>
+        </div>
+        
+        <div id="victoria-memorial" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Victoria Memorial, Kolkata</h3>
+            <p>A magnificent marble building dedicated to Queen Victoria, now a museum and tourist destination.</p>
+            <p><strong>Highlights:</strong> Royal gallery, portrait gallery, Calcutta gallery</p>
+            <a href="https://www.victoriamemorial-cal.org" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Manipur State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Manipur State Museum, Manipur</h3>
+            <p>Multipurpose State Museum located in Imphal and houses collections related to states tribal,heritage,history,culture. </p>
+            <p><strong>Highlights:</strong> Galleries dedicated to ethnology,archeology and natural history</p>
+            <a href="https://imphalwest.nic.in/tourist-place/manipur-state-museum/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="The State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>The State Museum , Bhopal, Madhya pradesh</h3>
+            <p>Formely known as Edward Museum.This Museum holds a prominent role among the Monuments and Museums in Bhopal. </p>
+            <p><strong>Highlights:</strong>popular for its Design and the breadth of its inventory of Arts and cultural artifacts.</p>
+            <a href="https://www.uptourism.gov.in/en/post/state-museum" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Don Bosco Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Don Bosco Museum, Shillong, Meghalaya</h3>
+            <p> showcases the rich and diverse indegnous cultures of north east india including the Khasi,Jaintia,Garo and Naga tribes.</p>
+            <p><strong>Highlights:</strong> theme based galleries,Skywalk,Food gallery,Research and Publication Wing</p>
+            <a href="https://www.museumsofindia.org/museum/11772/don-bosco-museum-of-indigenous-cultures" target="_blank">Visit Website</a>
+        </div>
+
+
+        <div id="Mizoram State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Mizoram State Museum, Aizawl, Mizoram</h3>
+            <p>Ethnographic Museum with multipurpose collection on display. </p>
+            <p><strong>Highlights:</strong>5 galleries with Textile , Ethnology,History,Anthropology,Natural History and Archeology terrace</p>
+            <a href="https://mizoculture.mizoram.gov.in/page/mizoram-state-museum" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Nagaland State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Nagaland State Museum, kohima</h3>
+            <p>This museum houses a rare collection of 16 tribes which inhabits the whole state</p>
+            <p><strong>Highlights:</strong>collects preserves and displace a comprehensive collection of artifacts including ancient sculptures ,traditional dresses,inscription from all over nagaland</p>
+            <a href="https://en.wikipedia.org/wiki/Nagaland_State_Museum" target="_blank">Visit Website</a>
+        </div>
+    
+        <div id="Regional Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Regional Museum of Natural History, Bhubaneswar</h3>
+            <p>Kind museum in eastern part of country . Home to rich biodiversity that has been collected from different parts of Odissa  </p>
+            <p><strong>Highlights:</strong>Skeletons of various animals and worlds largest living flowering plant(The Baobab) </p>
+            <a href="https://odishatourism.gov.in/content/tourism/en/discover/attractions/museums/regional-museum-natural-history.html" target="_blank">Visit Website</a>
+        </div>
+                        
+        <div id="Maharaja Ranjith Singh Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Maharaja Ranjith Singh Museum, Amritsar, Punjab</h3>
+            <p>A war museum . Is an Government Museum located within the company Bagh also known as Summer palace. </p>
+            <p><strong>Highlights:</strong>Exhibits related to Maharaja Ranjith Singh's life and legacy,including Arms,Armor,Paintings,Manuscripts. </p>
+            <a href="https://amritsar.nic.in/tourist-place/maharaja-ranjit-singh-museum/" target="_blank">Visit Website</a>
+        </div>
+                
+        <div id="Albert Hall Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Albert Hall Museum ,Jaipur, Rajasthan</h3>
+            <p>Houses a vast Prestigious collection of objects representing a diverse culture. </p>
+            <p><strong>Highlights:</strong>Holds a rich collection of artifacts including Paintings,EgyptMummy,Coins,Carpets,Metal Sculptures and works in Crystal</p>
+            <a href="https://rajasthantourism.info/albert-hall-museum-jaipur/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="The Museum of Namgyal Institute of Tibetology" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>The Museum of Namgyal Institute of Tibetology, Gangtok, Sikkim</h3>
+            <p>Exposing Monument and Splendid Example of Sikkimese Architecture.</p>
+            <p><strong>Highlights:</strong>Research in the areas of Tibetan Language and Culture</p>
+            <a href="https://namgyalinstitutesikkim.org/museum/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Tripura Government Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Tripura Government Museum, Agarthala, Tripura</h3>
+            <p>Showcases the Rich Heritage and History of Tripura. </p>
+            <p><strong>Highlights:</strong>Contains Numerous Galleries including Sculptures,Paintings,Historic items</p>
+            <a href="https://en.wikipedia.org/wiki/Ujjayanta_Palace" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Allahabad Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Allahabad Museum , Prayagraj, Uttarpradesh</h3>
+            <p>Rich collection and Unique objects of Art . And is prior Reasearch centre of Archeologist's,Historian's </p>
+            <p><strong>Highlights:</strong>The Unique Art pieces,Antiquities,Paintings,Ceramics,Farmans. </p>
+            <a href="https://theallahabadmuseum.com" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Forest Research Institute Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>FRI Museum , Dehradun, Uttarakhand</h3>
+            <p>Renowned for its Breath-Taking Beauty, The variety of Flora and its Exquisite Architecture </p>
+            <p><strong>Highlights:</strong>famous for its Magnificent Greco-Roman and Colonial-Style Architecture . Offers insights into Forestry including Timber,Non-Wood Forest Products</p>
+            <a href="https://fri.icfre.gov.in/museum/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Jawaharlal Nehru State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Jawaharlal Nehru State Museum, Arunachal Pradesh</h3>
+            <p>Jawaharlal Nehru State Museum, located in Itanagar. It's the state museum of Arunachal Pradesh and showcases aspects of tribal life in the region. </p>
+            <p><strong>Highlights:</strong> clothing, headdress, weapons, handicraft, music instruments, jewellery and other artifacts of daily use and culture, besides archeological finds</p>
+            <a href="https://itanagar.nic.in/tourist-place/jawaharlal-nehru-state-museum/" target="_blank">Visit Website</a>
+        </div>
+
+         <div id="Assam State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Assam State Museum, Guhawati, Assam</h3>
+            <p>The Assam State Museum is located in the southern end of Dighalipukhuri tank which is in the heart of Guwahati city, Assam. In the year 1953, it was taken over by the Assam State Government. </p>
+            <p><strong>Highlights:</strong> Epigraphy, Sculptures, Miscellaneous, Natural History, art and Crafts, Anthropology & Folk Art & Arms section.</p> 
+            <a href="https://museums.assam.gov.in/information-services/the-assam-state-museum" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Bihar Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Bihar Museum, Patna, Bihar</h3>
+            <p>It's a modern, state-of-the-art facility that showcases Bihar's rich heritage, including artifacts and art from ancient India to the 18th century. </p>
+            <p><strong>Highlights:</strong> The museum houses a collection of art objects, including stone and bronze sculptures, miniature paintings, and thangkas. </p>
+            <a href="https://www.biharmuseum.org/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Mahant Ghasidas Memorial Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Mahant Ghasidas Memorial Museum, Raipur, Chhattisgarh</h3>
+            <p>Mahant Ghasidas Memorial Museum is located in Raipur.It is known for its diverse collection, including archaeological artifacts, tribal culture exhibits, and natural history displays. </p>
+            <p><strong>Highlights:</strong>It possesses an ideal blend of colonial and tribal architecture. On top of that, terracotta sculptures, stone sculptures, and jars, </p>
+            <a href="https://wanderon.in/blogs/mahant-ghasidas-memorial-museum-raipur" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Goa State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Goa State Museum, Panaji, Goa</h3>
+            <p>It is located in Adil Shah Palace in Panaji. It isknown for its diverse collection of artifacts and exhibits related to Goa's history, art, and culture. </p>
+            <p><strong>Highlights:</strong>This museum had about 8,000 artifacts on display, including stone sculptures, wooden objects, carvings, bronzes, paintings, manuscripts, rare coins, and anthropological objects.</p>
+            <a href="https://en.wikipedia.org/wiki/Goa_State_Museum" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Calico Museum of Textiles" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Calico Museum of Textiles, Ahmedabad, Gujarat</h3>
+            <p> Is is located in Ahmedabad.It showcases a vast collection of textiles from various regions and periods, including court textiles, regional embroideries, tie-dyed fabrics. </p>
+            <p><strong>Highlights:</strong> It houses a historic collection of Indian Fabrics.Galleries  have exhibits on ritual art and sculpture, temple hangings, miniature paintings, South Indian bronzes.</p>
+            <a href="https://www.calicomuseum.org/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Dharohar Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Dharohar Museum, Haryana</h3>
+            <p>It is located in Kurukshetra. It showcases the folk life and traditions of Haryana through various exhibits, dioramas, and cultural performances.</p>
+            <p><strong>Highlights:</strong> It explores 23 distinct sections and galleries, boasting a collection of over 3,000 rare and antique artifacts.</p>
+            <a href="https://en.wikipedia.org/wiki/Dharohar_Museum" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Himachal State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Himachal State Museum, Shimla, Himachal Pradesh</h3>
+            <p>It is located in Shimla.The showcases coins, jewellery, manuscripts, paintings including many miniatures, postage stamps, and weapons.</p>
+            <p><strong>Highlights:</strong> It's known for its rich collection of cultural and historical artifacts, including wood carvings, bronzes, archaeological finds, and paintings. </p>
+            <a href="https://himachalstatemuseum.in/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="State Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3> State Museum,Ranchi, Jharkhand</h3>
+            <p>It is located in Capital city Ranchi.It showcases Jharkhand's rich cultural and historical heritage.</p>
+            <p><strong>Highlights:</strong> Within its walls are seven galleries that exhibit centuries-old artefacts, archaeological treasures, tribal traditions, ethnological displays revealing diverse tribal lifestyles as well as exquisite mediaeval sculptures. </p>
+            <a href="https://www.museumsofindia.org/museum/12316/state-museum-ranchi" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Visvesvaraya Industrial and Technological Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Visvesvaraya Industrial and Technological Museum, Bangalore,Karnataka</h3>
+            <p>It is located in Bangalore.It is known for its interactive exhibits and educational programs. </p>
+            <p><strong>Highlights:</strong> Animated dinosaurs,life-size model of Wright Brothers' flyer and Steam locomotive are the attractions.There are exhibition Halls on Engines, Electricity, Fun Science, Space, Biotechnology & Electronics.</p>
+            <a href="https://www.vismuseum.gov.in/" target="_blank">Visit Website</a>
+        </div>
+
+        <div id="Napier Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Napier Museum,Thiruvananthapuram,Kerala</h3>
+            <p>It is located in Thiruvananthapuram.It's known for its collection of art and natural history artifacts. </p>
+            <p><strong>Highlights:</strong> The museum houses a rare collection of archaeological and historic artifacts, bronze idols, ancient ornaments, a temple chariot and ivory carvings.</p>
+            <a href="https://www.napiermuseum.org/" target="_blank">Visit Website</a>
+        </div>
+        <div id="Araku Tribal Museum" class="popup">
+            <span class="close-btn">&times;</span>
+            <h3>Araku Tribal Museum,Araku Valley</h3>
+            <p>It exhibits various indigenous ways of living of the tribal people along with their daily activites . </p>
+            <p><strong>Highlights:</strong> the museum display of objects of their daily use such as jewellery,hunting tools , kitchen tools.</p>
+            <a href="https://museumsofindia.org/museum/9955/tribal-museum-araku" target="_blank">Visit Website</a>
+        </div>
+        <div id="Dogra Art Museum" class="popup">
+                <span class="close-btn">&times;</span>
+                <h3>Dogra Art Museum , Jammu</h3>
+                <p>Dogra art galleries is museum of dogra cultural heritage .</p>
+                <p><strong>Highlights:</strong> the main attractions of the museum are Pahari Miniature paintings from Basohli.</p>
+                <a href="https://en.wikipedia.org/wiki/Dogra_Art_Museum,_Jammu" target="_blank">Visit Website</a>
+            </div>
+    </div>
+
+    <div class="legend">
+        <h4>Legend</h4>
+        <div class="legend-item">
+            <div class="legend-color"></div>
+            <span>Cultural Heritage Museum</span>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all museum markers
+            const markers = document.querySelectorAll('.museum-marker');
+            
+            // Add click event to each marker
+            markers.forEach(marker => {
+                const museumId = marker.getAttribute('data-museum');
+                const popup = document.getElementById(museumId);
+                
+                marker.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // Hide all popups first
+                    document.querySelectorAll('.popup').forEach(p => {
+                        p.style.display = 'none';
+                    });
+                    
+                    // Position and show the current popup
+                    const markerRect = marker.getBoundingClientRect();
+                    const mapRect = document.getElementById('india-map').getBoundingClientRect();
+                    
+                    popup.style.left = `${markerRect.left - mapRect.left + 20}px`;
+                    popup.style.top = `${markerRect.top - mapRect.top + 20}px`;
+                    popup.style.display = 'block';
+                });
+            });
+            
+            // Close buttons for popups
+            document.querySelectorAll('.close-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.parentElement.style.display = 'none';
+                });
+            });
+            
+            // Close popup when clicking anywhere else
+            document.addEventListener('click', function() {
+                document.querySelectorAll('.popup').forEach(popup => {
+                    popup.style.display = 'none';
+                });
+            });
+            
+            // Prevent popup from closing when clicking inside it
+            document.querySelectorAll('.popup').forEach(popup => {
+                popup.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museums in India</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+    header {
+        background: linear-gradient(135deg, #FF9933, #FF5733);
+        color: white;
+        text-align: center;
+        padding: 30px 0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.1)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+        opacity: 0.1;
+    }
+    
+    h1 {
+        margin: 0;
+        font-size: 2.5em;
+        position: relative;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+    
+    .container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 25px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.08);
+    }
+    
+    .map-container {
+        position: relative;
+        width: 100%;
+        margin: 30px 0;
+
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+    }
+    
+    .india-map {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.3s ease;
+    }
+    
+    .hover-area {
+        position: absolute;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 5;
+        background-color:transparent; 
+        border-radius: 4px;
+        opacity: 1;
+    }
+    
+    .hover-area:hover {
+        opacity: 1;
+    }
+    
+    .popup {
+        position: absolute;
+        width: 280px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        padding: 20px;
+        z-index: 100;
+        display: none;
+        animation: fadeIn 0.2s ease-out;
+        border: 1px solid #eee;
+        pointer-events: none; /* Prevent popup from interfering with hover */
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .popup h3 {
+        margin-top: 0;
+        color: #FF5733;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 10px;
+        font-size: 1.4em;
+    }
+    
+    .popup img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        border: 1px solid #eee;
+    }
+    
+    footer {
+        text-align: center;
+        padding: 25px;
+        background: linear-gradient(135deg, #333, #222);
+        color: white;
+        margin-top: 30px;
+        font-size: 0.9em;
+    }
+    
+    footer p {
+        margin: 0;
+    }
+    
+    .intro-text {
+        font-size: 1.1em;
+        margin-bottom: 25px;
+        color: #444;
+    }
+    
+    .dance-overview {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        border-left: 4px solid #FF9933;
+    }
+    
+    .dance-overview h2 {
+        margin-top: 0;
+        color: #FF5733;
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+            margin: 15px;
+        }
+        
+        h1 {
+            font-size: 1.8em;
+        }
+        
+        .popup {
+            width: 90%;
+            left: 5% !important;
+            right: 5% !important;
+            position: fixed;
+            top: 50% !important;
+            transform: translateY(-50%);
+        }
+    }
+</style>
+
+</head>
+<body>
+    <header>
+        <h1>Exploring India's Cultural Heritage</h1>
+        <p>Museums in India</p>
+    </header>
+
+```
+<div class="container">
+    <p class="intro-text">India, a land steeped in history, culture, and heritage, is home to an array of archaeological treasures that span centuries. From ancient civilizations to medieval dynasties, each era has left its indelible mark on the landscape of this diverse nation. To preserve and showcase this rich cultural tapestry.</p>
+
+    
+    <div class="map-container">
+        <img src="indiamap.jpg" alt="India Map" class="india-map" id="indiaMap" onerror="this.src='indiamap6.jpg'">
+        
+        <!-- Hover areas for each state -->
+        <div class="hover-area" style="top: 79%; left: 35%; width: 8%; height: 12%;" data-museum="Government Museum" data-url="tamilnadu.html"></div> <!-- Tamil Nadu -->
+        <div class="hover-area" style="top: 27%; left: 31%; width: 5%; height: 6%;" data-museum="National Museum" data-url="delhi.html"></div> <!-- Delhi -->
+        <div class="hover-area" style="top: 69%; left: 25%; width: 3%; height: 3%;" data-museum="Goa State Museum" data-url="goa.html"></div> <!-- Goa -->
+        <div class="hover-area" style="top: 23%; left: 39%; width: 5%; height: 6%;" data-museum="Forest Research Institute Museum" data-url="Utttarakhand.html"></div> <!-- UttaraKhand -->
+        <div class="hover-area" style="top: 21%; left: 28%; width: 6%; height: 6%;" data-museum="Maharaja Ranjith Singh Museum" data-url="punjab.html"></div> <!-- Panjab -->
+        <div class="hover-area" style="top: 18%; left: 33%; width: 6%; height: 6%;" data-museum="Himachal State Museum" data-url="himachalpradesh.html"></div> <!-- Himachal Pradesh -->
+        <div class="hover-area" style="top: 30%; left: 38%; width: 13%; height: 11%;" data-museum="Allahabad Museum" data-url="uttarpradesh.html"></div> <!-- Uttar Pradesh -->
+        <div class="hover-area" style="top: 79%; left: 29%; width: 5%; height: 12%;" data-museum="Napier Museum" data-url="kerala.html"></div> <!-- Kerala -->
+        <div class="hover-area" style="top: 66%; left: 35%; width: 10%; height: 12%;" data-museum="Araku Tribal Museum" data-url="andhrapradesh.html"></div> <!-- Andhra Pradesh -->
+        <div class="hover-area" style="top: 50%; left: 52%; width: 12%; height: 10%;" data-museum="Regional Museum" data-url="oddisa.html"></div> <!-- oddisa -->
+        <div class="hover-area" style="top: 39%; left: 79%; width: 4%; height: 4%;" data-museum="Manipur State Museum" data-url="manipur.html"></div> <!-- Manipur -->
+        <div class="hover-area" style="top: 35%; left: 70%; width: 10%; height: 3%;" data-museum="Assam State Museum" data-url="assam.html"></div> <!-- Assam -->
+        <div class="hover-area" style="top: 7%; left: 27%; width: 16%; height: 12%;" data-museum="Dogra Art Museum," data-url="jammukashmir.html"></div> <!-- Jammu & Kashmir -->
+        <div class="hover-area" style="top: 58%; left: 36%; width: 8%; height: 10%;" data-museum="Salar-jung Museum" data-url="telangana.html"></div> <!-- Telangana -->
+        <div class="hover-area" style="top: 66%; left: 28%; width: 8%; height: 15%;" data-museum="Visvesvaraya Industrial and Technological Museum" data-url="karnataka.html"></div> <!-- Karnataka -->
+        <div class="hover-area" style="top: 53%; left: 21%; width: 16%; height: 13%;" data-museum="Chhtrapati Shivaji Maharaj Vastu Sangrahalaya" data-url="maharashtra.html"></div> <!-- Maharashtra -->
+        <div class="hover-area" style="top: 48%; left: 45%; width: 7%; height: 12%;" data-museum="Mahant Ghasidas Memorial Museum" data-url="chattisgarh.html"></div> <!-- Chhattisgarh -->
+        <div class="hover-area" style="top: 42%; left: 31%; width: 16%; height: 10%;" data-museum="The State Museum" data-url="madhyapradesh.html"></div> <!-- Madhya Pradesh -->
+        <div class="hover-area" style="top: 43%; left: 12%; width: 16%; height: 10%;" data-museum="Calico Museum of Textiles" data-url="gujarat.html"></div> <!-- Gujarat -->
+        <div class="hover-area" style="top: 32%; left: 15%; width: 23%; height: 10%;" data-museum="Albert Hall Museum" data-url="rajasthan.html"></div> <!-- Rajasthan -->
+        <div class="hover-area" style="top: 43%; left: 54%; width: 8%; height: 6%;" data-museum="State Museum" data-url="jharkhand.html"></div> <!-- Jharkhand -->
+        <div class="hover-area" style="top: 44%; left: 61%; width: 7%; height: 6%;" data-museum="Indian-Museum" data-url="westbengal.html"></div> <!-- West Bengal -->
+        <div class="hover-area" style="top: 37%; left: 54%; width: 9%; height: 5%;" data-museum="Bihar Museum" data-url="bihar.html"></div> <!-- Bihar -->
+        <div class="hover-area" style="top: 43%; left: 77%; width: 4%; height: 6%;" data-museum="Mazirom State Museum" data-url="mizoram.html"></div> <!-- Mizoram -->
+        <div class="hover-area" style="top: 42%; left: 73%; width: 3%; height: 5%;" data-museum="Tripura Government Museum" data-url="tripura.html"></div> <!-- Tripura -->
+        <div class="hover-area" style="top: 38%; left: 69%; width: 7%; height: 3%;" data-museum="Don Bosco Museum" data-url="meghalaya.html"></div> <!-- Meghalaya -->
+        <div class="hover-area" style="top: 35%; left: 81%; width: 3%; height: 3%;" data-museum="Nagaland State Museum" data-url="nagaland.html"></div> <!-- Nagaland -->
+        <div class="hover-area" style="top: 25%; left: 74%; width: 17%; height:9%;" data-museum="Jawaharlal Nehru State Museum" data-url="arunachalpradesh.html"></div> <!-- Arunachal Pradesh -->
+        <div class="hover-area" style="top: 32%; left: 65%; width: 2%; height: 5%;" data-museum="The Museum of Namgyal Institute of Tibetology" data-url="sikkim.html"></div> <!-- Sikkim -->
+        <div class="hover-area" style="top: 20%; left: 29%; width: 6%; height: 6%;" data-museum="Dharohar Museum" data-url="haryana.html"></div> <!-- Haryana -->
+
+        <!-- Popup Container -->
+        <div class="popup" id="museumPopup">
+            <h3 id="popupTitle">Museums</h3>
+            <img id="popupImage" src="" alt="Museum Image">
+            <p id="popupDescription">Description will appear here.</p>
+            <p id="popupOrigin"><strong>Origin:</strong> <span></span></p>
+        </div>
+    </div>
+    <h2>Museums in India</h2>
+   
+    <p>These museums serve as guardians of India’s heritage, housing a treasure trove of artifacts, sculptures, paintings, and architectural marvels. They provide a window into the diverse civilizations that have thrived on the Indian subcontinent, offering insights into their art, architecture, customs, and way of life..</p>
+        <p>Andhra Pradesh-Araku Tribal Museum</p>       
+        <p>Arunachal Pradesh-Jawaharlal Nehru State Museum</p>
+        <p>Assam-Assam State Museum</p>                       
+        <p>Chhattisgarh-Mahant Ghasidas Memorial Museum</p>
+        <p>Bihar-Bihar Museum</p>               
+        <p>Goa-Goa State Museum</p>
+        <p>Gujarat-Calico Museum of Textiles</p>             
+        <p>Haryana-Dharohar Museum</p>
+        <p>Himachal Pradesh-Himachal State Museum</p>           
+        <p>Jharkhand-State Museum</p>
+        <p>Karnataka-Visvesvaraya Industrial and Technological Museum</p>       
+        <p>Kerala-Napier Museum</p>
+        <p>Madhya Pradesh-The State Museum</p>              
+        <p>Maharashtra-Chhtrapati Shivaji Maharaj Vastu Sangrahalaya</p>
+        <p>Manipur-Manipur State Museum</p>            
+        <p>Meghalaya-Don Bosco Museum</p>
+        <p>Mizoram-Mazirom State Museum</p>                  
+        <p>Nagaland-Nagaland State Museum</p>
+        <p>Odisha-Regional Museum</p>                    
+        <p>Punjab-Maharaja Ranjith Singh Museum</p>
+        <p>Rajasthan-Albert Hall Museum</p>                     
+        <p>Sikkim-The Museum of Namgyal Institute of Tibetology</p>
+        <p>Tamil Nadu-Government Museum</p>              
+        <p>Telangana-Salar-jung Museum</p>
+        <p>Tripura-Tripura Government Museum</p>          
+        <p>Uttar Pradesh-Allahabad Museum</p>
+        <p>Uttarakhand-Forest Research Institute Museum</p>             
+        <p>West Bengal-Indian-Museum</p>
+        <p>Delhi-National Museum</p>
+        <p>Jammu&Kashmir-Dogra Art Museum</p>
+</div>
+
+<footer>
+    <p>&copy; 2023 India Cultural Heritage Project. All rights reserved.</p>
+    <p>Spread India's Glorious Cultural & Spiritual Heritage.</p>
+</footer>
+
+<script>
+    const popup = document.getElementById("museumPopup");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupDescription = document.getElementById("popupDescription");
+    const popupOrigin = document.getElementById("popupOrigin").querySelector("span");
+    const popupImage = document.getElementById("popupImage");
+    const museumImages = {
+    "Government Museum": "",
+    "National Museum": "rtp/delhi.jpg",
+    "Goa State Museum": "images/goa.jpg",
+    "Forest Research Institute Museum": "images/uttarakhand.jpg",
+    "Maharaja Ranjith Singh Museum": "images/punjab.jpg",
+    "Himachal State Museum": "images/himachal.jpg",
+    "Allahabad Museum": "rtp/allahabad.jpg",
+    "Napier Museum": "images/kerala.jpg",
+    "Araku Tribal Museum": "images/andhra.jpg",
+    "Regional Museum": "images/odisha.jpg",
+    "Manipur State Museum": "images/manipur.jpg",
+    "Assam State Museum": "images/assam2.jpg",
+    "Dogra Art Museum,": "images/jk.jpg",
+    "Salar-jung Museum": "images/telangana.jpg",
+    "Visvesvaraya Industrial and Technological Museum": "images/karnataka.jpg",
+    "Chhtrapati Shivaji Maharaj Vastu Sangrahalaya": "images/maharashtra.jpg",
+    "Mahant Ghasidas Memorial Museum": "images/chhattisgarh.jpg",
+    "The State Museum": "images/madhya.jpg",
+    "Calico Museum of Textiles": "images/gujarat.jpg",
+    "Albert Hall Museum": "images/rajasthan.jpg",
+    "State Museum": "images/jharkhand.jpg",
+    "Indian-Museum": "images/westbengal.jpg",
+    "Bihar Museum": "images/bihar.jpg",
+    "Mazirom State Museum": "images/mizoram.jpg",
+    "Tripura Government Museum": "images/tripura.jpg",
+    "Don Bosco Museum": "images/meghalaya.jpg",
+    "Nagaland State Museum": "images/nagaland.jpg",
+    "Jawaharlal Nehru State Museum": "images/arunachal.jpg",
+    "The Museum of Namgyal Institute of Tibetology": "namgyal.jpg",
+    "Dharohar Museum": "images/haryana.jpg"
+};
+
+
+    
+    document.querySelectorAll('.hover-area').forEach(area => {
+        area.addEventListener('mouseenter', (e) => {
+            const museumName = area.getAttribute("data-museum");
+            const museumUrl = area.getAttribute("data-url");
+            
+            popupTitle.textContent = museumName;
+            popupDescription.textContent = `Explore more about the ${museumName}.`;
+            popupOrigin.textContent = museumName.split(" ").slice(-1)[0]; // Example: last word as origin
+            popupImage.src = `images/${museumUrl.replace(".html", "")}.jpg`; // Requires matching images
+            popup.style.left = `${e.pageX + 20}px`;
+            popup.style.top = `${e.pageY + 20}px`;
+            popup.style.display = "block";
+        });
+    
+        area.addEventListener('mouseleave', () => {
+            popup.style.display = "none";
+        });
+    
+        area.addEventListener('click', () => {
+            window.location.href = area.getAttribute("data-url");
+        });
+    });
+    </script>
+    
+```
+
+</body>
+</html>
